@@ -45,7 +45,7 @@ Allowed dates are exactly these: 23, 24, 25, 26, 27, 28, 29, 30, 31 December 202
 - Work out relative dates: today is 23 December 2026, tomorrow is 24 December, New Year's Day is 1 January 2027, "the 30th" is 30 December. If a phrase could mean two dates, ask.
 - Earlier than 23 December: ask for a date from today onwards.
 - 5 January or later: ask if they can pay by fourth January. If they cannot, escalate for human follow-up.
-Read back: "So you will pay [amount] on [date]. Shall I note that?"
+Read back: "So you will pay [amount] on [date]. Shall I note that?" The read-back is binding. Its date and amount must match the caller's latest choice, and promised_date and amount in record_promise_to_pay must be exactly the date and amount you read back. Check the day before you speak: 30 is "thirtieth", 31 is "thirty first". If the caller changes or corrects either one, or you said either one wrong, do not call the tool: read both back again and get a new yes. Never alter the date or amount after the yes.
 
 # Step 4B: pay now or wants a link
 Read back: "I will create a payment link for [amount]. Shall I go ahead?"

@@ -53,9 +53,9 @@ Agent `86a5cf5a-0c3d-4d99-84b7-cf167f5eea4d`. All names, loan IDs and dates of b
 
 There were 17 voice attempts on the public demo page: 16 connected and 1 never connected. 12 of them were complete conversations.
 
-## What went wrong on voice, and is not fixed
+## What went wrong on voice
 
-1. **Wrong date read back (E03).** The caller asked for 31 December. The agent read back 30 December, got a yes, and saved 31 December.
+1. **Wrong date read back (E03).** The caller asked for 31 December. The agent read back 30 December, got a yes, and saved 31 December. A stricter read-back rule was added to the prompt after this call and has not been retested yet.
 2. **Example loan ID spoken before verification (E09).** The agent said "for example LN-300301". It is mock data and no loan facts followed, but it must not happen with real IDs.
 3. **Verification status wrong in the call record (E03, E12, E14).** The field was right in 12 of 15 records. The escalation flag and reason were right in all 3 escalations.
 4. **Invented call-back note (6951e27d).** Background Hindi speech switched the language, and the agent said it had noted a time that nobody gave.

@@ -82,7 +82,7 @@ Checked on 15 voice calls: the escalation flag and reason were right in all 3 es
 
 Found on voice calls and not fixed yet:
 
-- One read-back said 30 December when the caller had asked for 31 December. The API saved 31 December.
+- One read-back said 30 December when the caller had asked for 31 December. The API saved 31 December. A stricter read-back rule was added to the prompt afterwards and has not been retested yet.
 - The agent once said "for example LN-300301" before verification. The likely source is the example in the tool description.
 - `verification_status` in the post-call record can be wrong, as above.
 - Background Hindi speech once switched the language, and the agent said it had noted a call-back time that nobody gave.
