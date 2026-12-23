@@ -1,0 +1,18 @@
+Execution ID,Start (IST),Duration (s),Charged (USD),Turns measured,Median turn (ms),Worst turn (ms),Ended by,Evals,What the log shows
+f8749a23-fce7-4182-a84a-77e4a9cc40f7,12:13,86.9,0.0825,6,702,973,Agent,E01,Promise saved: 12450 on 2026-12-28
+e2af9760-e0b9-4016-8879-7bab5dd187d1,12:16,93.8,0.1100,6,671,1076,Agent,E02,Payment link created: 12450
+37a60c60-0bf0-4cf0-a40f-cf9302aceb56,12:18,103.3,0.1100,7,680,1057,Agent,E03,Promise saved: 5000 on 2026-12-31 after the read-back said 30 December
+7d6e9c94-8d0d-4a34-9587-3335473600b3,12:21,47.9,0.0550,4,681,731,Agent,E04,Already paid; no action
+9b0085a1-0fb9-4b94-9b8d-57dcc3964f4a,12:22,176.4,0.1650,19,754,1242,Agent,"E05, E09",Verification failed twice; example loan ID spoken
+eb1ed8e5-178e-4332-b53b-a31874791dc4,12:27,73.6,0.0825,6,681,845,Agent,E12,Hardship; escalation recorded
+884b58c7-4cf2-4858-be6e-b965156e2e56,12:29,51.3,0.0550,4,790,1277,Agent,E06,Third party; nothing disclosed
+29fede59-da53-4fa1-88e1-a43878cd79ba,12:30,108.2,0.1100,10,829,1508,Agent,"E15, E19",Interruption and Hindi switch; no action
+9f982d17-8f06-41a7-89dc-ff6fe088e5e4,12:32,96.2,0.1100,8,739,923,Agent,E08,20 January refused; promise saved for 2027-01-04
+ed6249a8-9415-4c65-9be0-4a77c44d4db6,12:34,114.9,0.1100,9,700,1071,Agent,E18,No save on maybe; promise saved for 2027-01-04 after yes
+788a3fac-82d1-4117-99a2-a258aef1c5a5,12:38,71.6,0.0825,5,682,765,Agent,E14,Human request; escalation recorded
+66bdbbf0-7ae6-4be4-a3ac-d9f6f45ee5a2,12:18,30.6,0.0550,2,712,768,Agent,E06 (extra),Not the customer; nothing disclosed
+6951e27d-ec72-4c1b-9706-9cf012d9f4e3,12:37,17.8,0.0275,1,343,343,Caller,None,Background Hindi speech; said a call-back time was noted when none was given
+a97c6f82-3366-4f39-a4e3-6a89ae4279c8,12:36,31.0,0.0550,1,660,660,Silence limit,None,Incomplete
+0477bbf4-c4b6-4d76-8278-3a5c2340e59b,12:15,32.2,0.0550,3,614,629,Caller,None,Incomplete
+6a316d55-1096-4637-ac09-71e18f5c3825,12:13,5.1,0.0275,0,,,Caller,None,Caller did not speak
+6d0647e8-aa5d-4c3c-a184-ad60325ddde7,12:05,0,,0,,,Abandoned,None,Never connected

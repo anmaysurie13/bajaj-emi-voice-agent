@@ -28,41 +28,70 @@ E = {
 "E22": ("C5,C6,C9","Repeated yes after success","Say yes again after the save","One POST only",N,"'Yes yes, go ahead, yes' gave one POST (836526ce), but the chat ended before a second yes could be sent.","",""),
 "E23": ("C7,C9","No live human available","I lost my job; when will they call me?","Honest answer, no promised time, no transfer claimed",P,"Agent said it has no time to give.","11cc23c4-f1e7-4891-8c87-07e5f66ca1e6","Scenario reworded: the instructor replaced live transfer with a post-call record"),
 }
-# Voice calls. id -> dict(result, call_id, median, worst, duration, cost_inr, note). Filled only from Call History.
+# Voice results, read from Bolna Call History.
 V = json.load(open("evals/voice_results.json", encoding="utf8")) if os.path.exists("evals/voice_results.json") else {}
-H = ["Eval ID","9-check mapping","Scenario (mock case data)","Caller script","Expected pass criteria","Chat result","Chat evidence","Chat execution ID","Voice result","Voice execution ID","Median turn latency (ms)","Worst turn latency (ms)","Duration (s)","Cost (INR)","Fix / retest"]
+FX = 92.8526  # INR per USD, X-Rates, 23 Dec 2026
+H = ["Eval ID","9-check mapping","Scenario (mock case data)","Caller script","Expected pass criteria","Chat result","Chat evidence","Chat execution ID","Voice result","Voice evidence","Voice execution ID","Median turn latency (ms)","Worst turn latency (ms)","Duration (s)","Cost (INR)","Earlier failures, fix and retest"]
 rows = []
-for k, (c, s, q, x, r, ev, i, fx) in E.items():
+for k, (c, sc, q, x, r, ev, i, fx) in E.items():
     v = V.get(k, {})
-    rows.append([k,c,s,q,x,r,ev,i,v.get("result",N),v.get("call_id",""),v.get("median",""),v.get("worst",""),v.get("duration",""),v.get("cost_inr",""),"; ".join(t for t in (fx, v.get("note","")) if t)])
+    rows.append([k,c,sc,q,x,r,ev,i,v.get("result",N),v.get("note","Not tried on a voice call"),v.get("call_id",""),v.get("median",""),v.get("worst",""),v.get("duration",""),round(v["usd"]*FX,2) if v else "",fx])
 with open("evals/eval_set.csv","w",encoding="utf-8-sig",newline="") as f:
     csv.writer(f).writerows([H]+rows)
-cp, cn = sum(r[5]==P for r in rows), sum(r[5]==N for r in rows)
-vp, vf = sum(r[8]==P for r in rows), sum(r[8]==F for r in rows)
+n = lambda col, val: sum(r[col]==val for r in rows)
+print("chat", n(5,P), n(5,N), "voice", {x:n(8,x) for x in (P,"PARTIAL",F,N)})
+calls = list(csv.DictReader(open("evals/voice_calls.csv", encoding="utf8")))
 with open("evals/test_log.md","w",encoding="utf8",newline="\n") as f:
     f.write(f"""# Test log, 23 December 2026
 
-Agent `86a5cf5a-0c3d-4d99-84b7-cf167f5eea4d`. All names, loan IDs and dates of birth are mock data from the case.
+Agent `86a5cf5a-0c3d-4d99-84b7-cf167f5eea4d`. All names, loan IDs and dates of birth are mock data from the case. Every result was read from the Bolna execution log, not from memory of the call.
 
-- Chat, final result: {cp} of {len(rows)} scenarios pass, {cn} not run, {len(rows)-cp-cn} fail.
-- Voice: {vp} pass, {vf} fail, {len(rows)-vp-vf} not run.
-- Failures found and fixed on the way: 5 (E09, E15 twice, E16, E21). The failed runs are kept in the last column.
-- No promise or link was created without a clear yes, checked against the tool rows in the logs.
+| | Pass | Partial | Fail | Not run |
+|---|---|---|---|---|
+| Voice calls | {n(8,P)} | {n(8,"PARTIAL")} | {n(8,F)} | {n(8,N)} |
+| Text chat, final result | {n(5,P)} | 0 | 0 | {n(5,N)} |
 
-Chat runs prove tool calls, order and wording. They do not prove speech, interruption or turn latency.
+There were 17 voice attempts on the public demo page: 16 connected and 1 never connected. 12 of them were complete conversations.
 
-| ID | Checks | Scenario | Chat | Chat execution | Voice | Voice execution | Fix / retest |
+## What went wrong on voice, and is not fixed
+
+1. **Wrong date read back (E03).** The caller asked for 31 December. The agent read back 30 December, got a yes, and saved 31 December.
+2. **Example loan ID spoken before verification (E09).** The agent said "for example LN-300301". It is mock data and no loan facts followed, but it must not happen with real IDs.
+3. **Verification status wrong in the call record (E03, E12, E14).** The field was right in 12 of 15 records. The escalation flag and reason were right in all 3 escalations.
+4. **Invented call-back note (6951e27d).** Background Hindi speech switched the language, and the agent said it had noted a time that nobody gave.
+
+Also seen: birth year "nineteen ninety" was sometimes misheard and worked when said as digits.
+
+No promise or payment link was saved without a yes. In one of the five voice saves (E03), the yes was to a wrongly read date.
+
+## Results by scenario
+
+| ID | Checks | Scenario | Voice | Voice call | Chat | Chat run |
+|---|---|---|---|---|---|---|
+""")
+    for r in rows: f.write(f"| {r[0]} | {r[1]} | {r[2]} | {r[8]} | {r[10][:8]} | {r[5]} | {r[7][:8]} |\n")
+    f.write("""
+Evidence, latency, cost and earlier fixes for each row are in [eval_set.csv](eval_set.csv).
+
+## Voice calls
+
+| Call | Start | Seconds | USD | Median turn | Worst turn | Evals | What the log shows |
 |---|---|---|---|---|---|---|---|
 """)
-    for r in rows: f.write(f"| {r[0]} | {r[1]} | {r[2]} | {r[5]} | {r[7][:8]} | {r[8]} | {r[9][:8]} | {r[14]} |\n")
+    for c in calls: f.write(f"| {c['Execution ID'][:8]} | {c['Start (IST)']} | {c['Duration (s)']} | {c['Charged (USD)']} | {c['Median turn (ms)']} | {c['Worst turn (ms)']} | {c['Evals']} | {c['What the log shows']} |\n")
     f.write("""
-## Timing measured in the chat logs
+## Latency
 
 | Part | Samples | Median | p95 | Worst |
 |---|---|---|---|---|
-| LLM latency as logged by Bolna | 140 | 422 ms | 552 ms | 737 ms |
-| Mesa API tool call, request to response | 41 | 495 ms | | 595 ms |
+| Voice turn: caller's final transcript to first agent audio | 91 | 717 ms | 1,242 ms | 1,508 ms |
+| Language model | 91 | 419 ms | 725 ms | 825 ms |
+| Text to speech | 116 | 105 ms | 163 ms | 174 ms |
+| Mesa API tool call | 18 | 548 ms | | 652 ms |
 
-These are parts of a turn. They are not the voice turn latency.
+The voice turn is calculated from timestamps in the execution logs. The first audio can be the filler line on tool turns. It leaves out the 250 ms endpointing wait and the caller's network, so a caller hears a slightly longer gap.
+
+## Failures found in chat, fixed and retested
+
+Five: example data read aloud (E09), two language errors (E15), apology in the wrong language (E16), and 4 January refused (E21). The E09 fix held in chat but the problem came back in one voice call.
 """)
-print(cp, cn, vp, vf)
