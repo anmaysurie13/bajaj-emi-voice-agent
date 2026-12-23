@@ -8,7 +8,7 @@ Class project for Mesa School of Business. It uses mock data and is not affiliat
 - **Talk to the agent:** [open the demo page](https://anmaysurie13.github.io/bajaj-emi-voice-agent/) and allow the microphone. The `pk_` key in that page is Bolna's public widget key: it works only on this domain and is capped at 60 calls a day
 - **Results:** [evals/test_log.md](evals/test_log.md) and [evals/eval_set.csv](evals/eval_set.csv)
 - **Cost and business case:** [docs/one_pager.md](docs/one_pager.md)
-- **Pitch deck:** [pitch/](pitch/)
+- **Pitch deck:** [Google Slides](https://docs.google.com/presentation/d/1AJ8IifzMUW7LovrcnETXT011BczU7wUirCX8ElNIyK4/edit?usp=sharing), or the files in [pitch/](pitch/)
 
 ![Component map](docs/component_map.jpg)
 
