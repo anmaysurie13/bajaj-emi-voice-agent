@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMI reminder voice agent, class demo</title>
+<style>
+body{font:17px/1.5 "Segoe UI",system-ui,sans-serif;color:#17324a;background:#fff;max-width:640px;margin:0 auto;padding:48px 20px 140px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+h2{font-size:20px;margin:32px 0 8px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #d5dee6}
+a{color:#0b5cad}
+</style>
+</head>
+<body>
+<h1>Talk to the EMI reminder agent</h1>
+<p>Student project for Mesa School of Business. Mock data only. Not affiliated with Bajaj Finance.</p>
+<p>Press the call button at the bottom right and allow the microphone. The call is recorded. Use headphones, and do not share real personal details.</p>
+<h2>Mock borrowers</h2>
+<table>
+<tr><th>Status</th><th>Loan ID</th><th>Date of birth</th></tr>
+<tr><td>Due</td><td>LN-300301</td><td>15 July 1990</td></tr>
+<tr><td>Paid</td><td>LN-300302</td><td>27 February 1986</td></tr>
+<tr><td>Overdue</td><td>LN-300303</td><td>9 September 1982</td></tr>
+</table>
+<h2>Things to try</h2>
+<p>Promise to pay in full on 28 December. Ask for a payment link. Switch to Hindi. Ask for a person. Say "maybe" at the read-back.</p>
+<p><a href="https://github.com/anmaysurie13/bajaj-emi-voice-agent">Prompt, tools and test log</a></p>
+<bolna-widget agent-id="86a5cf5a-0c3d-4d99-84b7-cf167f5eea4d" public-key="YOUR_PUBLIC_KEY" variant="pill"></bolna-widget>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>
