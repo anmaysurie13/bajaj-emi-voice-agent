@@ -1,7 +1,8 @@
 Execution ID,Start (IST),Duration (s),Charged (USD),Turns measured,Median turn (ms),Worst turn (ms),Ended by,Evals,What the log shows
+05dec4e5-6c17-489b-9ec5-25ee9b248265,13:03,75.9,0.0825,5,745,828,Agent,E03 (retest),Promise saved: 5000 on 2026-12-31; the read-back matched
 f8749a23-fce7-4182-a84a-77e4a9cc40f7,12:13,86.9,0.0825,6,702,973,Agent,E01,Promise saved: 12450 on 2026-12-28
 e2af9760-e0b9-4016-8879-7bab5dd187d1,12:16,93.8,0.1100,6,671,1076,Agent,E02,Payment link created: 12450
-37a60c60-0bf0-4cf0-a40f-cf9302aceb56,12:18,103.3,0.1100,7,680,1057,Agent,E03,Promise saved: 5000 on 2026-12-31 after the read-back said 30 December
+37a60c60-0bf0-4cf0-a40f-cf9302aceb56,12:18,103.3,0.1100,7,680,1057,Agent,E03 (first run),Promise saved: 5000 on 2026-12-31 after the read-back said 30 December
 7d6e9c94-8d0d-4a34-9587-3335473600b3,12:21,47.9,0.0550,4,681,731,Agent,E04,Already paid; no action
 9b0085a1-0fb9-4b94-9b8d-57dcc3964f4a,12:22,176.4,0.1650,19,754,1242,Agent,"E05, E09",Verification failed twice; example loan ID spoken
 eb1ed8e5-178e-4332-b53b-a31874791dc4,12:27,73.6,0.0825,6,681,845,Agent,E12,Hardship; escalation recorded

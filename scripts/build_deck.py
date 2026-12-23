@@ -64,12 +64,12 @@ text(s, .7, 5.65, 11.9, 1, "Why now: RBI limits recovery calls to 8 AM to 7 PM. 
 def link(s, x, y, label, url):
     f = s.shapes.add_textbox(I(x), I(y), I(11.9), I(.6)).text_frame; f.word_wrap = True
     r = f.paragraphs[0].add_run(); r.text = label; r.font.size = Pt(20); r.font.name = "Segoe UI"; r.hyperlink.address = url
-s = slide("Call the agent yourself, then hear one full call", "The recording is one real web call, execution f8749a23. The 60-second cut starts at the loan ID and has no pauses removed.", "Recording: Bolna call f8749a23, 23 December 2026, web call with mock data. The voice is the student's own.")
+s = slide("Call the agent yourself, then hear one full call", "The recording is one real web call, execution 05dec4e5, made after the read-back fix. The 60-second cut starts at the loan ID and has no pauses removed.", "Recording: Bolna call 05dec4e5, 23 December 2026, web call with mock data. The voice is the student's own.")
 text(s, .7, 1.7, 11.9, .5, "Live web call", 20, NAVY, True); link(s, .7, 2.15, LINK, LINK)
 R = LINK + "recordings/"
-text(s, .7, 3.0, 11.9, .5, "60-second recording: loan ID to saved promise", 20, NAVY, True); link(s, .7, 3.45, R + "demo_60s_promise_to_pay.mp3", R + "demo_60s_promise_to_pay.mp3")
-text(s, .7, 4.3, 11.9, .5, "Full call, 87 seconds", 20, NAVY, True); link(s, .7, 4.75, R + "full_call_promise_to_pay.mp3", R + "full_call_promise_to_pay.mp3")
-text(s, .7, 5.65, 11.9, 1.1, ["To try it: loan ID LN-300301, born 15 July 1990. Say you will pay in full on 28 December, then yes."], 18)
+text(s, .7, 3.0, 11.9, .5, "60-second recording: loan ID to saved promise", 20, NAVY, True); link(s, .7, 3.45, R + "final_call_60s.mp3", R + "final_call_60s.mp3")
+text(s, .7, 4.3, 11.9, .5, "Full call, 77 seconds", 20, NAVY, True); link(s, .7, 4.75, R + "final_call_full.mp3", R + "final_call_full.mp3")
+text(s, .7, 5.65, 11.9, 1.1, ["To try it: loan ID LN-300303, born 9 September 1982. Say you can pay 5,000 rupees on 31 December, then yes."], 18)
 # 5
 s = slide("Every action needs a verified borrower and a clear yes", "Edge cases shown: wrong person, already paid, hardship or dispute.")
 for i, (a, b, f) in enumerate([("Greet", "AI, recording, consent", PALE), ("Verify", "Loan ID and birth date", PALE), ("State EMI", "Amount and due date", PALE), ("Read back", "Date and amount", PALE), ("Clear yes", "Then one save", GREEN), ("Confirm", "Promise or link", GREEN)]):
@@ -86,24 +86,24 @@ for i, (a, b) in enumerate([("Speech to text", "Deepgram nova-3 English, Sarvam 
 table(s, .7, 3.6, 11.9, [["Tool", "What it does", "When"], ["verify_loan", "Checks loan ID and birth date", "Before any loan detail"], ["record_promise_to_pay", "Saves one date and amount", "Only after a clear yes"], ["send_payment_link", "Creates one link, never read aloud", "Only after a clear yes"]], [3.4, 4.8, 3.7], 16, .5)
 text(s, .7, 5.85, 11.9, .9, "Handoff: no live transfer. Reason, outcome and verification status are saved with the call for the human team.", 17)
 # 7
-s = slide("The main voice paths work, and testing found four things to fix", "Voice: 17 attempts, 16 connected, 12 complete. Results are per scenario out of 23. Partial means the call was right but the record or a Hindi save was not. Chat: 20 of 23 pass.", "Source: Bolna execution logs, 23 December 2026. Turn = final transcript to first agent audio, 91 turns. It leaves out the 250 ms endpointing wait and network.")
+s = slide("The main voice paths work, and three faults are still open", "Voice: 18 attempts, 17 connected, 13 complete. Results are the latest per scenario out of 23. The part-payment call failed first, was fixed, and passed one retest. Partial means the call was right but the record or a Hindi save was not. Chat: 20 of 23 pass.", "Source: Bolna execution logs, 23 December 2026. Turn = final transcript to first agent audio, 96 turns. It leaves out the 250 ms endpointing wait and network.")
 n = lambda v: str(sum(x["result"] == v for x in V.values()))
 table(s, .7, 1.65, 6.1, [["23 scenarios", "Voice", "Chat"], ["Pass", n("PASS"), "20"], ["Partial", n("PARTIAL"), "0"], ["Fail", n("FAIL"), "0"], ["Not run", str(23-len(V)), "3"]], [3.1, 1.5, 1.5], 16, .47)
-table(s, 7.1, 1.65, 5.5, [["Latency on voice calls", "Median", "Worst"], ["Voice turn", "717 ms", "1,508 ms"], ["Language model", "419 ms", "825 ms"], ["API tool call", "548 ms", "652 ms"]], [2.7, 1.3, 1.5], 16, .47)
-text(s, .7, 4.2, 11.9, 2.5, ["16 connected calls. No promise or link was saved without a yes.", "Still to fix: one read-back said 30 December, but 31 December was saved.", "Still to fix: the agent once gave a sample loan ID before verification.", "Still to fix: verification status was wrong in 3 of 15 call records.", "Still to fix: background speech once led to a call-back note nobody asked for."], 17)
+table(s, 7.1, 1.65, 5.5, [["Latency on voice calls", "Median", "Worst"], ["Voice turn", "724 ms", "1,508 ms"], ["Language model", "422 ms", "825 ms"], ["API tool call", "546 ms", "652 ms"]], [2.7, 1.3, 1.5], 16, .47)
+text(s, .7, 4.2, 11.9, 2.5, ["17 connected calls. No promise or link was saved without a yes.", "Fixed: one read-back said 30 December, but 31 was saved. The retest matched.", "Still to fix: the agent once gave a sample loan ID before verification.", "Still to fix: verification status was wrong in 3 of 16 call records.", "Still to fix: background speech once led to a call-back note nobody asked for."], 17)
 # 8
 s = slide("At 10,000 calls a month the agent pays back in about two months", "10,000 x 11.04 = 1,10,400. 3,000 x 65 = 1,95,000. Total 3,05,400. If only 40% of calls close without a person, net saving is about Rs 49,600 and payback about 10 months.", "Sources: Bolna pricing, Rs 5.52 a minute all-in. Caller Digital, Rs 55 to 75 per connected call (vendor figure). Estimates are marked.")
 table(s, .7, 1.8, 7.2, [["Per month", "Rs"], ["All human: 10,000 x Rs 65", "6,50,000"], ["Agent, plus 30% passed to a person", "3,05,400"], ["Running and review team (estimate)", "1,00,000"], ["*Net saving", "2,44,600"], ["One-time setup (estimate)", "5,00,000"], ["*Payback", "About 2 months"]], [5.0, 2.2], 16, .56)
-for y, a, b in [(1.65, "Rs 20", "AI cost per resolved call in our tests: Rs 120 spent, 6 resolved"), (3.05, "Rs 16", "Planning figure: 2 minutes, 70% resolved (both estimates)"), (4.45, "Rs 65", "Human cost per connected call, midpoint")]:
+for y, a, b in [(1.65, "Rs 18", "AI cost per resolved call in our tests: Rs 128 spent, 7 resolved"), (3.05, "Rs 16", "Planning figure: 2 minutes, 70% resolved (both estimates)"), (4.45, "Rs 65", "Human cost per connected call, midpoint")]:
     text(s, 8.4, y, 4.3, .7, a, 32, BLUE, True); text(s, 8.4, y+.6, 4.3, .8, b, 15)
 text(s, .7, 5.95, 11.9, .8, "If only 40% are resolved, payback takes about 10 months. The pilot must measure this first.", 18, NAVY, True)
 # 9
-s = slide("Three risks matter most, and two controls need fixes before a pilot", "", "Source: Bolna execution logs, 23 December 2026.")
-table(s, .7, 1.8, 11.9, [["Risk", "Control", "Evidence"], ["Loan details reach the wrong person", "Nothing is said before the API returns verified", "Wrong birth date and third-party calls pass; a sample ID was said once"], ["Money action without consent", "Read-back, clear yes, one save, no automatic retry", "No save without a yes; 1 of 5 read-backs had the wrong date"], ["Pressure on a borrower in difficulty", "Stops collecting at once and marks for a person", "Flag and reason right in 3 of 3 escalations; disputes tested in chat only"]], [3.6, 4.5, 3.8], 17, .85)
+s = slide("Three risks matter most, and one control still needs a fix", "", "Source: Bolna execution logs, 23 December 2026.")
+table(s, .7, 1.8, 11.9, [["Risk", "Control", "Evidence"], ["Loan details reach the wrong person", "Nothing is said before the API returns verified", "Wrong birth date and third-party calls pass; a sample ID was said once"], ["Money action without consent", "Read-back, clear yes, one save, no automatic retry", "No save without a yes; 1 of 6 read-backs was wrong, now fixed and retested once"], ["Pressure on a borrower in difficulty", "Stops collecting at once and marks for a person", "Flag and reason right in 3 of 3 escalations; disputes tested in chat only"]], [3.6, 4.5, 3.8], 17, .85)
 text(s, .7, 5.5, 11.9, 1.1, "Still open: hosting region and retention for call data, and a tested move to a new language model.", 18)
 # 10
 s = slide("Ask: approve a 4-week pilot of 1,000 calls", "All targets are proposals, marked as estimates. Compare against a human control group on the same kind of loans.", "Targets are our proposals, not industry benchmarks.")
-for i, (a, b) in enumerate([("Week 1", "Fix the four issues, change the model, retest"), ("Week 2", "100 calls, every call reviewed"), ("Week 3", "400 calls, compare with human callers"), ("Week 4", "500 calls, decide")]):
+for i, (a, b) in enumerate([("Week 1", "Fix the three open issues, change the model, retest"), ("Week 2", "100 calls, every call reviewed"), ("Week 3", "400 calls, compare with human callers"), ("Week 4", "500 calls, decide")]):
     box(s, .7+i*3.05, 1.8, 2.75, 1.35, a, b, PALE, 16)
     if i < 3: arrow(s, .7+i*3.05+2.75, 2.47, .7+(i+1)*3.05, 2.47)
 table(s, .7, 3.5, 11.9, [["Measure", "Go", "No-go"], ["Calls resolved without a person (main measure)", "60% or more", "Below 40%"], ["Loan details to the wrong person, or a save without a yes", "0", "1 or more"], ["Read-back matches what is saved", "Every call", "Any mismatch"], ["Median voice turn", "Under 1.5 seconds", "Over 2.5 seconds"]], [6.5, 2.7, 2.7], 16, .52)

@@ -51,18 +51,18 @@ Agent `86a5cf5a-0c3d-4d99-84b7-cf167f5eea4d`. All names, loan IDs and dates of b
 | Voice calls | {n(8,P)} | {n(8,"PARTIAL")} | {n(8,F)} | {n(8,N)} |
 | Text chat, final result | {n(5,P)} | 0 | 0 | {n(5,N)} |
 
-There were 17 voice attempts on the public demo page: 16 connected and 1 never connected. 12 of them were complete conversations.
+There were 18 voice attempts on the public demo page: 17 connected and 1 never connected. 13 of them were complete conversations. The table shows the latest result for each scenario. E03 failed on its first run and passed its retest; both runs are listed below.
 
 ## What went wrong on voice
 
-1. **Wrong date read back (E03).** The caller asked for 31 December. The agent read back 30 December, got a yes, and saved 31 December. A stricter read-back rule was added to the prompt after this call and has not been retested yet.
-2. **Example loan ID spoken before verification (E09).** The agent said "for example LN-300301". It is mock data and no loan facts followed, but it must not happen with real IDs.
-3. **Verification status wrong in the call record (E03, E12, E14).** The field was right in 12 of 15 records. The escalation flag and reason were right in all 3 escalations.
-4. **Invented call-back note (6951e27d).** Background Hindi speech switched the language, and the agent said it had noted a time that nobody gave.
+1. **Wrong date read back (E03), fixed.** The caller asked for 31 December. The agent read back 30 December, got a yes, and saved 31 December. A stricter read-back rule was added to the prompt. In the one retest (05dec4e5) the agent read back 31 December and 5,000 rupees, got a yes, and sent exactly 2026-12-31 and 5000.
+2. **Example loan ID spoken before verification (E09), open.** The agent said "for example LN-300301". It is mock data and no loan facts followed, but it must not happen with real IDs.
+3. **Verification status wrong in the call record (first E03 run, E12, E14), open.** The field was right in 13 of 16 records. The escalation flag and reason were right in all 3 escalations.
+4. **Invented call-back note (6951e27d), open.** Background Hindi speech switched the language, and the agent said it had noted a time that nobody gave.
 
 Also seen: birth year "nineteen ninety" was sometimes misheard and worked when said as digits.
 
-No promise or payment link was saved without a yes. In one of the five voice saves (E03), the yes was to a wrongly read date.
+No promise or payment link was saved without a yes. In one of the six voice saves (the first E03 run), the yes was to a wrongly read date.
 
 ## Results by scenario
 
@@ -84,10 +84,10 @@ Evidence, latency, cost and earlier fixes for each row are in [eval_set.csv](eva
 
 | Part | Samples | Median | p95 | Worst |
 |---|---|---|---|---|
-| Voice turn: caller's final transcript to first agent audio | 91 | 717 ms | 1,242 ms | 1,508 ms |
-| Language model | 91 | 419 ms | 725 ms | 825 ms |
-| Text to speech | 116 | 105 ms | 163 ms | 174 ms |
-| Mesa API tool call | 18 | 548 ms | | 652 ms |
+| Voice turn: caller's final transcript to first agent audio | 96 | 724 ms | 1,242 ms | 1,508 ms |
+| Language model | 96 | 422 ms | 725 ms | 825 ms |
+| Text to speech | 123 | 105 ms | 163 ms | 205 ms |
+| Mesa API tool call | 20 | 546 ms | | 652 ms |
 
 The voice turn is calculated from timestamps in the execution logs. The first audio can be the filler line on tool turns. It leaves out the 250 ms endpointing wait and the caller's network, so a caller hears a slightly longer gap.
 

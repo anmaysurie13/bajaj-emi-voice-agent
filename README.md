@@ -6,7 +6,7 @@ Class project for Mesa School of Business. It uses mock data and is not affiliat
 
 - **Agent ID:** `86a5cf5a-0c3d-4d99-84b7-cf167f5eea4d`
 - **Talk to the agent:** [open the demo page](https://anmaysurie13.github.io/bajaj-emi-voice-agent/) and allow the microphone. The `pk_` key in that page is Bolna's public widget key: it works only on this domain and is capped at 60 calls a day
-- **Hear a call:** [60-second cut](https://anmaysurie13.github.io/bajaj-emi-voice-agent/recordings/demo_60s_promise_to_pay.mp3) or [the full call](https://anmaysurie13.github.io/bajaj-emi-voice-agent/recordings/full_call_promise_to_pay.mp3)
+- **Hear a call:** [60-second cut](https://anmaysurie13.github.io/bajaj-emi-voice-agent/recordings/final_call_60s.mp3) or [the full call](https://anmaysurie13.github.io/bajaj-emi-voice-agent/recordings/final_call_full.mp3), a part payment promised for 31 December. An [earlier full-payment call](https://anmaysurie13.github.io/bajaj-emi-voice-agent/recordings/full_call_promise_to_pay.mp3) is kept too
 - **Results:** [evals/test_log.md](evals/test_log.md), [evals/eval_set.csv](evals/eval_set.csv) and [evals/voice_calls.csv](evals/voice_calls.csv)
 - **Cost and business case:** [docs/one_pager.md](docs/one_pager.md)
 - **Pitch deck:** [Google Slides](https://docs.google.com/presentation/d/1AJ8IifzMUW7LovrcnETXT011BczU7wUirCX8ElNIyK4/edit?usp=sharing), or the files in [pitch/](pitch/)
@@ -15,10 +15,12 @@ Class project for Mesa School of Business. It uses mock data and is not affiliat
 
 | | Pass | Partial | Fail | Not run |
 |---|---|---|---|---|
-| Voice, 16 connected calls | 8 | 3 | 2 | 10 |
+| Voice, 17 connected calls | 9 | 3 | 1 | 10 |
 | Text chat | 20 | 0 | 0 | 3 |
 
-Median voice turn is 717 ms and the worst is 1,508 ms, over 91 turns. See the [test log](evals/test_log.md) for how that is measured.
+These are the latest results. The part-payment call (E03) failed first, was fixed, and passed its one retest.
+
+Median voice turn is 724 ms and the worst is 1,508 ms, over 96 turns. See the [test log](evals/test_log.md) for how that is measured.
 
 ![Component map](docs/component_map.jpg)
 
@@ -62,7 +64,7 @@ The instructor replaced live transfer with a post-call step. There is no phone t
 
 After a voice call ends, Bolna runs the extraction category **EMI Call Outcome** and saves these fields with the call: `verification_status`, `call_outcome`, `escalation_required`, `escalation_reason`, `promise_date`, `promise_amount`, `payment_link_created`, `callback_time`. No webhook is set up, so a person has to read them in Call History. Extraction does not run on text chats.
 
-Checked on 15 voice calls: the escalation flag and reason were right in all 3 escalations. `verification_status` was wrong in 3 of 15 records, so read the `verify_loan` result in the execution log until this is fixed.
+Checked on 16 voice calls: the escalation flag and reason were right in all 3 escalations. `verification_status` was wrong in 3 of 16 records, so read the `verify_loan` result in the execution log until this is fixed.
 
 ## The nine checks
 
@@ -80,9 +82,12 @@ Checked on 15 voice calls: the escalation flag and reason were right in all 3 es
 
 ## Known limits
 
+Found on voice calls and fixed:
+
+- One read-back said 30 December when the caller had asked for 31 December, and the API saved 31 December. A stricter read-back rule was added to the prompt. One retest passed: the read-back and the saved values matched.
+
 Found on voice calls and not fixed yet:
 
-- One read-back said 30 December when the caller had asked for 31 December. The API saved 31 December. A stricter read-back rule was added to the prompt afterwards and has not been retested yet.
 - The agent once said "for example LN-300301" before verification. The likely source is the example in the tool description.
 - `verification_status` in the post-call record can be wrong, as above.
 - Background Hindi speech once switched the language, and the agent said it had noted a call-back time that nobody gave.
